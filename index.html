@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Werewolf Night — Feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0818;--card:#1b1638;--line:rgba(167,139,250,.22);--purple:#A78BFA;--violet:#7C5CFF;--gold:#FFC83D;--teal:#3ED9C4;--lav:#DDD9F8;--muted:#9d98c9;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--lav);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;padding:40px 16px 80px;
+    background-image:radial-gradient(120% 90% at 50% 110%,#161038 0%,#0a0818 60%);}
+  .wrap{width:100%;max-width:520px;}
+  h1{font-family:'Cinzel',serif;font-weight:900;text-align:center;font-size:clamp(1.7rem,7vw,2.4rem);letter-spacing:.06em;
+    background:linear-gradient(180deg,#fff 20%,#cfc6ff 55%,#8d7bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 22px rgba(124,92,255,.45));margin-bottom:6px;}
+  .sub{text-align:center;color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;font-weight:800;margin-bottom:28px;}
+  .card{background:linear-gradient(165deg,rgba(34,28,70,.88),rgba(16,12,36,.94));border:1px solid var(--line);border-radius:20px;
+    padding:22px;margin-bottom:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);}
+  label{display:block;font-size:.88rem;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;}
+  .q-title{color:#fff;font-size:1.05rem;font-weight:600;margin-bottom:14px;line-height:1.4;letter-spacing:0;text-transform:none;}
+
+  /* Stars */
+  .stars{display:flex;gap:10px;justify-content:center;margin:4px 0 6px;}
+  .stars input{display:none;}
+  .stars label{font-size:2.4rem;cursor:pointer;color:rgba(255,255,255,.15);transition:.15s;text-transform:none;letter-spacing:0;margin:0;padding:0;}
+  .stars input:checked ~ label,.stars label:hover,.stars label:hover ~ label{color:var(--gold);}
+  .stars{flex-direction:row-reverse;}
+  .stars label:hover,.stars label:hover ~ label,.stars input:checked ~ label{color:var(--gold);}
+
+  /* Radio chips */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+  .chip-opt input{display:none;}
+  .chip-opt label{display:inline-block;padding:9px 18px;border-radius:30px;border:1.5px solid var(--line);
+    color:var(--lav);font-size:.95rem;font-weight:600;cursor:pointer;transition:.15s;
+    background:rgba(255,255,255,.04);text-transform:none;letter-spacing:0;margin:0;}
+  .chip-opt input:checked + label{border-color:var(--purple);background:rgba(124,92,255,.25);color:#fff;box-shadow:0 0 14px rgba(124,92,255,.3);}
+
+  /* Textarea */
+  textarea{width:100%;background:rgba(10,8,26,.8);color:#fff;border:2px solid var(--line);border-radius:14px;
+    padding:13px 15px;font-size:1rem;font-family:inherit;resize:vertical;min-height:80px;transition:.2s;}
+  textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(167,139,250,.15);}
+  textarea::placeholder{color:var(--muted);}
+
+  .btn{display:block;width:100%;cursor:pointer;border:none;border-radius:16px;padding:16px;
+    font-family:'Cinzel',serif;font-weight:800;font-size:1.1rem;letter-spacing:.04em;
+    background:linear-gradient(135deg,#9b7bff,#6d3df0);color:#fff;
+    box-shadow:0 10px 30px rgba(124,92,255,.45);transition:.18s;margin-top:6px;}
+  .btn:active{transform:translateY(2px);}
+  .btn:disabled{opacity:.45;cursor:default;}
+
+  .thanks{text-align:center;padding:40px 20px;display:none;}
+  .thanks .big{font-size:4rem;display:inline-block;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both;}
+  .thanks h2{font-family:'Cinzel',serif;font-size:1.6rem;margin:12px 0 8px;color:#fff;}
+  .thanks p{color:var(--muted);line-height:1.6;}
+  @keyframes pop{from{transform:scale(.4);opacity:0;}}
+
+  .note{text-align:center;font-size:.78rem;color:var(--muted);margin-top:16px;line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="formWrap">
+    <span style="display:block;text-align:center;font-size:3rem;margin-bottom:8px">🐺</span>
+    <h1>WEREWOLF NIGHT</h1>
+    <div class="sub">Anonymous Feedback</div>
+
+    <form id="fb">
+      <!-- Q1: Stars -->
+      <div class="card">
+        <label>Question 1 of 4</label>
+        <div class="q-title">⭐ How fun was tonight overall?</div>
+        <div class="stars">
+          <input type="radio" name="rating" id="s5" value="5"><label for="s5">★</label>
+          <input type="radio" name="rating" id="s4" value="4"><label for="s4">★</label>
+          <input type="radio" name="rating" id="s3" value="3"><label for="s3">★</label>
+          <input type="radio" name="rating" id="s2" value="2"><label for="s2">★</label>
+          <input type="radio" name="rating" id="s1" value="1"><label for="s1">★</label>
+        </div>
+      </div>
+
+      <!-- Q2: Play again -->
+      <div class="card">
+        <label>Question 2 of 4</label>
+        <div class="q-title">🔁 Would you want to play Werewolf Night again?</div>
+        <div class="chips">
+          <span class="chip-opt"><input type="radio" name="again" id="a1" value="Definitely!"><label for="a1">Definitely! 🙌</label></span>
+          <span class="chip-opt"><input type="radio" name="again" id="a2" value="Maybe"><label for="a2">Maybe 🤔</label></span>
+          <span class="chip-opt"><input type="radio" name="again" id="a3" value="Not really"><label for="a3">Not really 😅</label></span>
+        </div>
+      </div>
+
+      <!-- Q3: Liked most -->
+      <div class="card">
+        <label>Question 3 of 4</label>
+        <div class="q-title">💬 What did you enjoy most?</div>
+        <textarea name="liked" placeholder="The voting drama, finding the wolf, my role…" maxlength="300"></textarea>
+      </div>
+
+      <!-- Q4: Improve -->
+      <div class="card">
+        <label>Question 4 of 4</label>
+        <div class="q-title">🛠️ What could be better next time?</div>
+        <textarea name="improve" placeholder="Longer discussion, different roles, anything…" maxlength="300"></textarea>
+      </div>
+
+      <button class="btn" type="submit" id="submitBtn">SUBMIT FEEDBACK 🐺</button>
+    </form>
+
+    <p class="note">🔒 100% anonymous — no names, no accounts needed.</p>
+  </div>
+
+  <div class="thanks" id="thanks">
+    <div class="big">🎉</div>
+    <h2>Thanks for playing!</h2>
+    <p>Your feedback helps make the next event even better.<br>See you next time, Villager. 🐺</p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyCM2qYbDUXNMnJfTrs3n6QeNW6I_KKW684",
+  databaseURL:"https://werewolf-night-e8d16-default-rtdb.firebaseio.com",
+  projectId:"werewolf-night-e8d16",
+  appId:"1:503393016321:web:3f72843ead5b78fce1fe00"
+});
+const db = firebase.database();
+
+document.getElementById("fb").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Submitting…";
+
+  const data = {
+    ts: Date.now(),
+    rating: document.querySelector('input[name="rating"]:checked')?.value || null,
+    again:  document.querySelector('input[name="again"]:checked')?.value  || null,
+    liked:  document.querySelector('[name="liked"]').value.trim()  || null,
+    improve:document.querySelector('[name="improve"]').value.trim()|| null,
+  };
+
+  await db.ref("feedback").push(data);
+
+  document.getElementById("formWrap").style.display = "none";
+  document.getElementById("thanks").style.display = "block";
+});
+</script>
+</body>
+</html>
